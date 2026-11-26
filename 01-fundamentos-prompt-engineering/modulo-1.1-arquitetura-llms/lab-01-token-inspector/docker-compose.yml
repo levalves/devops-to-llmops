@@ -1,0 +1,24 @@
+# Runtime local de LLMs para o lab-01.
+# A API do Ollama fica em http://localhost:11434 (REST/JSON, consumida via curl).
+services:
+  ollama:
+    image: ollama/ollama:0.12.6
+    container_name: trilha-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama   # pesos dos modelos persistem entre restarts
+    environment:
+      - OLLAMA_KEEP_ALIVE=10m        # mantém o modelo carregado em memória entre chamadas
+    restart: unless-stopped
+    # Com GPU NVIDIA + nvidia-container-toolkit, descomente:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+volumes:
+  ollama-data:
